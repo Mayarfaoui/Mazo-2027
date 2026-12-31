@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee4d7">
+  <title>For Mazo ♡</title>
+  <style>
+    :root {
+      --cream: #f4eee6;
+      --paper: #fffaf3;
+      --brown: #654b3b;
+      --muted: #927966;
+      --gold: #b89a69;
+      --line: #dfd0bd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #fffaf4 0, #eee3d6 65%, #e5d7c7 100%);
+      color: var(--brown);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main { width: min(100%, 470px); }
+
+    .panel {
+      padding: 30px 24px;
+      text-align: center;
+      background: rgba(255, 250, 243, .96);
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      box-shadow: 0 18px 55px rgba(75, 51, 32, .12);
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .lock { margin: 4px 0 12px; font-size: 35px; }
+
+    h1 {
+      margin: 8px 0 12px;
+      font-size: clamp(28px, 8vw, 38px);
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 310px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .rule {
+      height: 1px;
+      margin: 22px 0;
+      background: var(--line);
+    }
+
+    .question { margin: 24px 0 7px; font-size: 16px; }
+
+    .hint {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #fffdf9;
+      color: var(--brown);
+      text-align: center;
+      font-size: 19px;
+      letter-spacing: 2px;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 154, 105, .13);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 13px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brown);
+      color: #fffaf3;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(.99); }
+
+    .feedback {
+      min-height: 50px;
+      margin: 14px 0 0;
+      color: #896a4f;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .hidden { display: none !important; }
+
+    .letter {
+      overflow-wrap: anywhere;
+      color: #594333;
+      text-align: left;
+      white-space: pre-wrap;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 2.05;
+    }
+
+    .letter-title {
+      margin: 0 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .seal { margin-bottom: 10px; font-size: 30px; }
+
+    .small {
+      margin-top: 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .fade { animation: fade .55s ease both; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    video {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 15px;
+      background: #1c1713;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- صفحة إدخال الكود -->
+    <section class="panel fade" id="gate">
+      <div class="eyebrow">a little secret</div>
+      <div class="lock">♡</div>
+      <h1>For Mazo,</h1>
+      <p class="intro">فمّا حاجة صغيرة تستنّى فيك… أما يلزمك تلقى الكود الأول.</p>
+
+      <div class="rule"></div>
+
+      <p class="question">Chneya akther 7aja 5aletna nkounou m3a b3adhna tw?</p>
+      <p class="hint">Hint: كلمة تعرفها إنتَ، ومربوطة بالسؤال 😉</p>
+
+      <form id="unlockForm">
+        <input
+          id="code"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="اكتب الكود هنا"
+          aria-label="الكود"
+        >
+        <button type="submit">حلّ الرسالة</button>
+      </form>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="small">من May إلى Mazo 🫶🏻</div>
+    </section>
+
+    <!-- الرسالة بعد إدخال الكود الصحيح -->
+    <section class="panel hidden fade" id="letterPanel">
+      <div class="eyebrow">you found it</div>
+      <div class="seal">✉</div>
+      <h2 class="letter-title">Mazo my little super héro 🫶🏻</h2>
+      <div class="rule"></div>
+
+      <div class="letter">Netmana ken jit nal9a kelmet t3aber chnya n7ess ama bitari9a me mache3ri kebret akther meli t5ayelet akber mn koll chy wakber 7ata mel klem lkol manetsawerch eli fama klem ynajm yousef ena ch7asa  nhb nechrkek e7sesi n7bk ta3ref just how much you mean to me ama lkalimet 5anouni  donc fiblaset man7awel  nfasrelk haja matetousefch bel klem  i just want you to see this video and hear this song
+
+And even then  it doesn't come close  not even  10% meli 7asetou mana3refch idha hedha bch y5alik tefhem ena chnya 7asa but this is my little way of letting you feel something ican longer explain
+
+Koll 3am wenti b5ir papati wrabi y5alik lya 🫶🏻</div>
+
+      <div class="rule"></div>
+
+      <button id="showVideo">اسمع توّا ❤️</button>
+
+      <div id="videoArea" class="hidden fade">
+        <video id="giftVideo" controls playsinline preload="metadata">
+          <source src="video_compressed.mp4" type="video/mp4">
+          المتصفح متاعك ما يدعمش تشغيل الفيديو.
+        </video>
+        <p class="small">🫶🏻</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("unlockForm");
+    const input = document.getElementById("code");
+    const feedback = document.getElementById("feedback");
+    const gate = document.getElementById("gate");
+    const letterPanel = document.getElementById("letterPanel");
+
+    const correctCode = "ro5es";
+    const closeAnswers = ["ro5s", "rokhes", "rokhs", "r5s"];
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const enteredCode = input.value.trim().toLowerCase().replace(/\s+/g, "");
+
+      if (enteredCode === correctCode) {
+        gate.classList.add("hidden");
+        letterPanel.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (closeAnswers.includes(enteredCode)) {
+        feedback.textContent =
+          "إذا عرفت الكلمة، just ما عرفتش كيفاش تكتبها، just قولي وأنا نعاونك.";
+      } else {
+        feedback.textContent =
+          "إذا ما طلّعتهاش وحدك، مش باش نقلك عليها 😂";
+      }
+    });
+
+    document.getElementById("showVideo").addEventListener("click", function () {
+      const videoArea = document.getElementById("videoArea");
+      const video = document.getElementById("giftVideo");
+
+      videoArea.classList.remove("hidden");
+      this.classList.add("hidden");
+
+      video.play().catch(function () {
+        // إذا المتصفح منع التشغيل التلقائي، أزرار الفيديو تبقى متاحة.
+      });
+    });
+  </script>
+</body>
+</html>
